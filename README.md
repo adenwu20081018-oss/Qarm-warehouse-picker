@@ -1,0 +1,78 @@
+# Q-Arm Warehouse Picker: 3D-Printed Gripper and Order System
+
+A robotic arm that packs warehouse orders. The customer logs in and scans products, then a Quanser Q-Arm picks up each item with a gripper we designed and 3D printed, drops it in the packing area and prints a receipt.
+
+This was a team project by five people. We designed the gripper in Autodesk Inventor and wrote the order system in Python.
+
+<p align="center"><img src="photos/final-gripper.jpg" width="485" alt="The printed gripper mounted on the arm, with rubber bands wrapped around both fingertips"></p>
+
+[Try the demo](demo/README.md) · [CAD and drawings](cad/README.md) · [How the design changed](docs/design-process.md)
+
+## Demo
+
+You can run the full order flow without the robot. A stand-in prints each arm command instead of moving the hardware.
+
+```
+pip install -r requirements.txt
+python demo/run_demo.py --auto
+```
+
+| Picking the items | Receipt |
+|---|---|
+| ![Terminal output listing the arm commands for a sponge and a rook](demo/screenshots/2-picking-items.png) | ![Terminal output showing an itemized receipt](demo/screenshots/3-receipt.png) |
+
+More screenshots and instructions are in [`demo/`](demo/README.md).
+
+## My part
+
+- **Led `lookup_products()`**, which matches the scanned items to the product list, finds their prices and skips anything it doesn't recognize. I planned it with [this flowchart](docs/flowcharts/lookup_products.png) first.
+- **Supported `authenticate()`**, the login step.
+- **Drew the [housing lid](cad/drawings/housing-lid.png)**, the part that holds the rack in place.
+
+The rest of the design, printing and testing was shared across the team. Function leads are credited in the [source code](src/warehouse_system.py).
+
+## The gripper
+
+One finger is fixed and the other slides. The arm's servo turns a spur gear, the gear pushes a rack, and the rack carries the moving finger. Moving only one finger means fewer parts and less material.
+
+| Final assembly | Exploded view |
+|---|---|
+| ![CAD render of the gripper on the arm's mounting platform](cad/renders/final-assembly.png) | ![Exploded drawing with numbered parts](cad/drawings/exploded-view.png) |
+
+- **Angled fingers** stay level with the table when the arm reaches down.
+- **Rubber bands** on ridged tips add friction for round and odd shapes.
+- **A 33.5 mm gear** replaced the original 34 mm one, which pressed too tightly against the rack.
+
+It picked up all six test items: a sponge, bottle, chess rook, 12-sided die, witch hat and bowl. We aimed for under 100 g and under 2 minutes per item.
+
+## The order system
+
+1. **Log in or sign up.** Passwords must meet a strength rule and are hashed with `bcrypt`.
+2. **Scan products.** Names are matched against `products.csv`.
+3. **Pack.** Each product has its own pickup routine, then the arm carries it to the packing area.
+4. **Pay.** The program applies a random 5 to 50% discount and 13% tax, prints a receipt and saves the order.
+5. **Repeat or finish.** At the end it prints the customer's order history.
+
+Flowcharts: [`main()`](docs/flowcharts/main.png) · [`pack_products()`](docs/flowcharts/pack_products.png) · [`lookup_products()`](docs/flowcharts/lookup_products.png)
+
+### The bowl problem
+
+The bowl kept slipping out when we grabbed it near its base. We fixed it in software: the arm nudges the bowl to flip it over, then picks it up. That worked much more consistently.
+
+## Limitations
+
+- Pickup positions are fixed coordinates, so each item has to start in the right spot. There is no camera.
+- Accounts and orders are stored in plain CSV files. Only the passwords are hashed.
+- The program doesn't check whether a pickup worked before it reports the item as packed.
+
+With more time, we would add a gentler curve to the fingertips for round items like the bowl and witch hat.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `src/warehouse_system.py` | the full order system and arm routines |
+| `demo/` | hardware-free demo, sample products and screenshots |
+| `cad/` | dimensioned drawings and renders of each part |
+| `docs/` | design process and flowcharts |
+| `photos/` | the mockup, prototypes and final gripper |

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+
+# Created when the program runs
+users.csv
+orders.csv
