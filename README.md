@@ -6,7 +6,7 @@ This was a team project by five people. We designed the gripper in Autodesk Inve
 
 <p align="center"><img src="photos/final-gripper.jpg" width="485" alt="The printed gripper mounted on the arm, with rubber bands wrapped around both fingertips"></p>
 
-[Try the demo](demo/README.md) · [CAD and drawings](cad/README.md) · [How the design changed](docs/design-process.md)
+[Demo](demo/README.md) · [Drawings](cad/README.md) · [Report](docs/report.md) · [Logbook](docs/logbook.md) · [Early concepts](docs/concepts.md) · [Design process](docs/design-process.md)
 
 ## Demo
 
@@ -28,6 +28,7 @@ More screenshots and instructions are in [`demo/`](demo/README.md).
 - **Led `lookup_products()`**, which matches the scanned items to the product list, finds their prices and skips anything it doesn't recognize. I planned it with [this flowchart](docs/flowcharts/lookup_products.png) first.
 - **Supported `authenticate()`**, the login step.
 - **Drew the [housing lid](cad/drawings/housing-lid.png)**, the part that holds the rack in place.
+- **Designed and modelled a [three-finger claw](docs/concepts.md#aden)** as my own concept before we chose a team design.
 
 The rest of the design, printing and testing was shared across the team. Function leads are credited in the [source code](src/warehouse_system.py).
 
@@ -45,6 +46,24 @@ One finger is fixed and the other slides. The arm's servo turns a spur gear, the
 
 It picked up all six test items: a sponge, bottle, chess rook, 12-sided die, witch hat and bowl. We aimed for under 100 g and under 2 minutes per item.
 
+### Engineering drawings
+
+Click a drawing to see it full size.
+
+| Base with fixed arm | Rack | Moving arm |
+|---|---|---|
+| [![Drawing of the base with fixed arm](cad/drawings/base-with-fixed-arm.png)](cad/drawings/base-with-fixed-arm.png) | [![Drawing of the rack](cad/drawings/rack.png)](cad/drawings/rack.png) | [![Drawing of the moving arm](cad/drawings/moving-arm.png)](cad/drawings/moving-arm.png) |
+| **Housing lid** | **Spur gear** | **Exploded view** |
+| [![Drawing of the housing lid](cad/drawings/housing-lid.png)](cad/drawings/housing-lid.png) | [![Drawing of the spur gear](cad/drawings/spur-gear.png)](cad/drawings/spur-gear.png) | [![Exploded view](cad/drawings/exploded-view.png)](cad/drawings/exploded-view.png) |
+
+### From sketch to print
+
+| Team sketch | First prototypes | Final gripper |
+|---|---|---|
+| ![Hand sketch with dimensions](docs/logbook/2026-10-22-team-concept-sketch.jpg) | ![Two printed prototypes](photos/first-two-prototypes.jpg) | ![Final printed gripper](photos/final-gripper.jpg) |
+
+Each of us also designed our own gripper first. All five are in [early concepts](docs/concepts.md).
+
 ## The order system
 
 1. **Log in or sign up.** Passwords must meet a strength rule and are hashed with `bcrypt`.
@@ -53,7 +72,7 @@ It picked up all six test items: a sponge, bottle, chess rook, 12-sided die, wit
 4. **Pay.** The program applies a random 5 to 50% discount and 13% tax, prints a receipt and saves the order.
 5. **Repeat or finish.** At the end it prints the customer's order history.
 
-Flowcharts: [`main()`](docs/flowcharts/main.png) · [`pack_products()`](docs/flowcharts/pack_products.png) · [`lookup_products()`](docs/flowcharts/lookup_products.png)
+See the [flowcharts for every function](docs/flowcharts/README.md).
 
 ### The bowl problem
 
@@ -74,5 +93,5 @@ With more time, we would add a gentler curve to the fingertips for round items l
 | `src/warehouse_system.py` | the full order system and arm routines |
 | `demo/` | hardware-free demo, sample products and screenshots |
 | `cad/` | dimensioned drawings and renders of each part |
-| `docs/` | design process and flowcharts |
+| `docs/` | [project record](docs/README.md): report, logbook, concepts, reviews and flowcharts |
 | `photos/` | the mockup, prototypes and final gripper |

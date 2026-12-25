@@ -6,6 +6,10 @@ We started with sticks, a rubber band and a foam ball to see how a two-finger gr
 
 <img src="../photos/first-mockup.jpg" width="320" alt="Two sticks and a rubber band gripping a foam ball">
 
+## Individual concepts
+
+Each of us sketched and modelled our own gripper before we picked one direction. See [early concepts](concepts.md).
+
 ## Concept 1: large curved arms
 
 <img src="prototypes/concept-1-large-curved-arms.png" width="420" alt="CAD render of large curved gripper arms">
