@@ -51,16 +51,6 @@ The arm had to pick up six objects, from an easy block shape to a cone and a hal
 
 The exact position and gripper angles for each object are in the [object guide](docs/objects.md).
 
-## What I did
-
-- **Led `lookup_products()`**, which matches the scanned items to the product list, finds their prices and skips anything it doesn't recognize. I planned it with [this flowchart](docs/flowcharts/lookup_products.png) first.
-- **Supported `authenticate()`**, the login step.
-- **Designed and modelled a [three-finger claw](docs/concepts.md#aden)** as my own concept before we chose a team design.
-- **Drew the [housing lid](cad/drawings/housing-lid.png)**, the part that holds the rack in place.
-- **Took on the base** during CAD work: modelling the part that sits on the arm's platform, then trimming extra material to reduce weight.
-
-The rest of the design, printing and testing was shared across the team. Function leads are credited in the [source code](src/warehouse_system.py).
-
 ## How it works
 
 1. **Log in or sign up.** New customers create an account. Passwords must meet a strength rule and are hashed with `bcrypt`.
